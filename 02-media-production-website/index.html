@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Media production website: case study</title>
+<link rel="stylesheet" href="../build/deck.css"></head>
+<body>
+
+<section class="slide">
+  <div class="kicker">Case study: media production website</div>
+  <div class="big">
+    <h1>From a written dialogue to a <span>posted video</span></h1>
+    <div class="sub">A web app for a content team that makes many short AI videos per character each week and posts them to many social accounts. Built from 14 Nov 2026 with a team of AI agents.</div>
+    <div class="pills">
+      <div class="pill"><b>21</b> modules in the menu</div>
+      <div class="pill"><b>4</b> user roles</div>
+      <div class="pill"><b>374</b> commits in 14 days</div>
+      <div class="pill">every feature also an <b>MCP</b> tool</div>
+    </div>
+  </div>
+  <div class="foot"><span>IT &amp; Product Manager · Jakarta</span><span>1 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Business problem</div>
+  <h1>Every mistake was <span>paid for after the fact</span></h1>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><div class="num">$0.50–1.75</div><h3>per 10-second video</h3><p>Estimated model cost alone, depending on the quality tier. Every image and video render spends real money at the provider.</p></div>
+      <div class="card"><div class="num">Raw JSON</div><h3>was the only check before paying</h3><p>A dialogue in one language was saved as another, so the video went out with the wrong language setting. Length and language were checked with hand-made scripts.</p></div>
+      <div class="card"><div class="num">$44 / $65</div><h3>research budget spent by hand</h3><p>Content research ran in a browser: rate-limited twice, about one account every 30 seconds, tied to one person's own social account.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: infrastructure doc (model cost, Nov 2026); product backlog walkthrough; research tool project brief</span><span>2 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Goals</div>
+  <h1>Two goals from the backlog</h1>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card hi"><div class="n">Production</div><h3 style="font-size:46px;margin-top:16px">The character and the dialogue are right on the first try.</h3><p>Catch a wrong language, a dialogue too long for the clip or the wrong speaker before anything is paid for.</p></div>
+      <div class="card hi"><div class="n">Research</div><h3 style="font-size:46px;margin-top:16px">Every morning: rising reels, knowledge cards and 5 script ideas.</h3><p>Collected overnight by the app, inside a fixed budget, with no personal account involved.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: product backlog goal; research tool project brief</span><span>3 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The solution</div>
+  <h1>One pipeline from character to posted video</h1>
+  <div class="body">
+    <div class="flow">
+      <div class="step"><b>Characters + dialogues</b>Name, language, voice, photo; lines and captions</div><div class="arr">→</div>
+      <div class="step"><b>Studio</b>Preset + character + dialogue</div><div class="arr">→</div>
+      <div class="step hi"><b>Pre-flight check</b>A red check locks the Generate button</div><div class="arr">→</div>
+      <div class="step"><b>Render</b>First frame image, then image-to-video</div><div class="arr">→</div>
+      <div class="step"><b>Finishing</b>Captions, logo, watermark on the server, no render cost</div>
+    </div>
+    <div class="flow" style="margin-top:26px">
+      <div class="step"><b>Library</b>Transaction number; every prompt and output recorded</div><div class="arr">→</div>
+      <div class="step"><b>Content calendar</b>One slot per character per day, up to 5 takes, one picked</div><div class="arr">→</div>
+      <div class="step"><b>Editing studio</b>B-roll, punch-in, freeze frame; a quote before any paid edit</div><div class="arr">→</div>
+      <div class="step"><b>Posting</b>Official platform APIs, post now or schedule</div><div class="arr">→</div>
+      <div class="step hi"><b>Reports</b>Post stats; cost per vendor, API key and channel</div>
+    </div>
+    <div class="note" style="margin-top:34px">Four roles (Creator, Manager, Admin, Superadmin) each see a different set of the 21 menu modules. An in-app assistant and a team chat bot with a daily summary sit on top.</div>
+  </div>
+  <div class="foot"><span>Source: technical documentation and module list in the app repository</span><span>4 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Spend control</div>
+  <h1>Brakes on every paid call</h1>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><div class="n">Before render</div><p>Pre-flight check on language, dialogue length and speaker. Red locks Generate; yellow allows "Generate anyway".</p></div>
+      <div class="card"><div class="n">No double billing</div><p>Duplicate protection for 15 minutes plus an idempotency key sent to the provider.</p></div>
+      <div class="card"><div class="n">Per-user limits</div><p>A daily generate limit per user and a maximum number of requests per server run.</p></div>
+      <div class="card"><div class="n">Research caps</div><p>Daily caps for the LLM and for scraping, plus a monthly cap, checked before every paid call.</p></div>
+      <div class="card"><div class="n">Worst case reserved</div><p>A running batch reserves its worst-case cost, so a second run cannot spend the same headroom.</p></div>
+      <div class="card"><div class="n">Cheaper paths</div><p>Finishing runs free on the server. Knowledge cards use the LLM batch API at half price, polled every 5 minutes.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: technical documentation (spend brakes, research tool caps)</span><span>5 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Content research tool</div>
+  <h1>From a rising reel to a planned video, <span>without rendering anything</span></h1>
+  <div class="body">
+    <div class="flow">
+      <div class="step"><b>Radar</b>Finds accounts worth watching</div><div class="arr">→</div>
+      <div class="step"><b>Scout</b>Watches reels overnight, flags the ones that take off</div><div class="arr">→</div>
+      <div class="step"><b>Knowledge card</b>Each hit summarised by the LLM in a batch</div><div class="arr">→</div>
+      <div class="step"><b>Brain</b>A growing store of hooks, formats and slang</div><div class="arr">→</div>
+      <div class="step"><b>Ideas</b>Daily script ideas</div><div class="arr">→</div>
+      <div class="step hi"><b>People rate</b>Thumbs up or down; a good idea becomes a calendar slot</div>
+    </div>
+    <div class="note" style="margin-top:44px;max-width:1500px">A planned slot costs nothing until someone presses Generate in the studio.</div>
+  </div>
+  <div class="foot"><span>Source: research tool documentation in the app repository; owner decision log</span><span>6 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Technical decisions</div>
+  <h1>Decisions that keep the app small and recoverable</h1>
+  <div class="body">
+    <table>
+      <tr><th style="width:34%">Decision</th><th>Reason and trade-off</th></tr>
+      <tr><td>One Node.js process, built-in SQLite, one runtime dependency</td><td>Small surface for a small team; everything is written by hand</td></tr>
+      <tr><td>The whole UI is one HTML file, no build step</td><td>Started as a prototype. Changed only with small exact patches, by one work lane</td></tr>
+      <tr><td>One read-only container behind a tunnel and a reverse proxy</td><td>No web port open to the internet; all Linux capabilities dropped</td></tr>
+      <tr><td>Outbound traffic through an allowlist proxy; keys only on the server</td><td>The app reaches approved providers only; downloads from other hosts fail</td></tr>
+      <tr><td>Posting only through official platform APIs</td><td>No IP masking, proxy rotation or anti-detection</td></tr>
+      <tr><td>Deploy tagged by commit, health check, last 5 images kept</td><td>Automatic return to the previous tag if the health check fails</td></tr>
+      <tr><td>Daily backup encrypted to a public key, 14 kept</td><td>The server cannot open its own backups; media files are not in it yet</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Source: technical documentation, infrastructure doc, deploy scripts</span><span>7 / 8</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Results you can check</div>
+  <h1>What is in the repository</h1>
+  <div class="body">
+    <div class="stats g4 grid">
+      <div class="stat hi"><b>374</b><span>commits from 14 to 27 Nov 2026</span></div>
+      <div class="stat"><b>21</b><span>menu modules, built on 59 server modules and 24 scripts</span></div>
+      <div class="stat"><b>59</b><span>remote MCP tools by 27 Nov (68 by 1 Dec), so AI agents use the same features as people</span></div>
+      <div class="stat"><b>202</b><span>test files: 127 end-to-end specs, 72 unit tests, 3 smoke tests</span></div>
+    </div>
+    <div class="note" style="margin-top:70px;max-width:1550px"><b>Still open:</b> media files are not in the encrypted backup yet. Releases run unit, parse and smoke checks; end-to-end tests are not run on every release. The code is private; this deck describes it.</div>
+  </div>
+  <div class="foot"><span>Source: git history; file counts in the repository (27 Nov 2026); MCP server tool list</span><span>8 / 8</span></div>
+</section>
+
+<script src="../build/present.js"></script>
+</body></html>

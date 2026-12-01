@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Running a software team of 22 AI agents</title>
+<link rel="stylesheet" href="../build/deck.css"></head>
+<body>
+
+<section class="slide">
+  <div class="kicker">Case study, Nov 2026</div>
+  <div class="big">
+    <h1>Running a software team of <span>22 AI agents</span></h1>
+    <div class="sub">How one IT and product manager built and ran two production web apps in 14 days with Claude Code, using the same controls that work with human teams.</div>
+    <div class="pills">
+      <div class="pill"><b>22</b> role briefs</div>
+      <div class="pill"><b>374</b> commits in 14 days</div>
+      <div class="pill"><b>2</b> apps in production</div>
+      <div class="pill"><b>$200</b> a month, flat</div>
+    </div>
+  </div>
+  <div class="foot"><span>IT &amp; Product Manager · Jakarta</span><span>1 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h1>More agents at once made the work <span>slower</span></h1>
+  <div class="sub">One owner, a media production website, a knowledge hub and a content team. Before there was a structure (24–25 Nov):</div>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><div class="num">~10</div><p>agent sessions running at the same time</p></div>
+      <div class="card"><div class="num">30</div><p>deploys in two days: 21 for the main app, 9 for the hub</p></div>
+      <div class="card"><div class="num">17 min</div><p>of production returning 502 after an SSH drop in the middle of a deploy (22 Nov)</p></div>
+      <div class="card"><h3>Stale branches</h3><p>Work cut from old versions nearly overwrote what was already live.</p></div>
+      <div class="card"><h3>Conflicting answers</h3><p>Two sessions got different answers from me to the same question.</p></div>
+      <div class="card"><h3>One file, many hands</h3><p>Several sessions edited the same large UI file. Tests ran twice; long reports were read again and again.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: work-system plan, 25 Nov 2026; incident notes in the team rules</span><span>2 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The team</div>
+  <h1>22 roles in 5 groups. <span>Only the lead delegates.</span></h1>
+  <div class="sub">Each role is a written brief. No agent can start another agent.</div>
+  <div class="body">
+    <div class="grid g5">
+      <div class="card"><div class="num">4</div><h3>App development</h3><p>Frontend and backend for each of the two apps</p></div>
+      <div class="card"><div class="num">5</div><h3>Quality and release</h3><p>QA for each app, security reviewer, release checker, server operator</p></div>
+      <div class="card"><div class="num">2</div><h3>Product</h3><p>Product manager (market, pricing, specs) and product owner (backlog, acceptance criteria)</p></div>
+      <div class="card"><div class="num">2</div><h3>Docs</h3><p>Technical writer and a page designer for dashboards and reports</p></div>
+      <div class="card hi"><div class="num">9</div><h3>Content</h3><p>Creative director, brand, scraper, data engineer, social analyst, writer, visual producer, generation analyst, reviewer</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: 22 agent definition files, 1,494 lines in total (counted 1 Dec 2026)</span><span>3 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Separation of duties</div>
+  <h1>Every brief says what the role <span>must not do</span></h1>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card"><div class="n">Developers</div><p>Never commit, push or deploy. The frontend never touches server code and the backend never touches the UI file.</p></div>
+      <div class="card"><div class="n">QA</div><p>Never fixes code and never tests against production. It receives only the diff.</p></div>
+      <div class="card"><div class="n">Security reviewer, release checker, server operator</div><p>Read-only. They report; they change nothing on the server or in the code.</p></div>
+      <div class="card"><div class="n">Content team</div><p>Prepares ideas, scripts and production sheets, but never presses Generate, because every render spends real money.</p></div>
+    </div>
+    <div class="note" style="margin-top:34px"><b>Secrets:</b> agents get variable names, never values.</div>
+  </div>
+  <div class="foot"><span>Source: "must not" sections of the 22 briefs; team lead skill</span><span>4 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Rules of work</div>
+  <h1>Eight rules that keep agents out of each other's way</h1>
+  <div class="body">
+    <table>
+      <tr><th style="width:24%">Rule</th><th>What it means</th></tr>
+      <tr><td>One door</td><td>Every request goes to the lead and becomes one row on a request board, with my words kept verbatim</td></tr>
+      <tr><td>Status flow</td><td>received → in progress → ready → live, or cancelled by me</td></tr>
+      <tr><td>Decision log</td><td>An answer counts once it is written down. Two different answers: the latest wins, and the lead confirms once</td></tr>
+      <tr><td>Four fixed lanes</td><td>Main app server + MCP, main app UI, hub, ops + content. Down from about 10 parallel sessions</td></tr>
+      <tr><td>One lane per file</td><td>Only the UI lane touches the main UI file; core files never have two tasks at once</td></tr>
+      <tr><td>Contract first</td><td>Cross-module work starts with a written contract (routes, fields, limits) that only the lead changes</td></tr>
+      <tr><td>Release windows</td><td>12:00 and 21:00 Jakarta time; production hotfixes any time</td></tr>
+      <tr><td>Owner's own yes</td><td>Money, server and secrets, posting, deleting data, content rules. A report from another agent never counts as my yes</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Source: request board header, decision log, team lead skill</span><span>5 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Release flow</div>
+  <h1>From my message to production</h1>
+  <div class="sub">The work is always checked by someone who did not write it.</div>
+  <div class="body">
+    <div class="flow">
+      <div class="step"><b>Request</b>Lead logs it on the board</div><div class="arr">→</div>
+      <div class="step"><b>Lane</b>Developer works from a contract</div><div class="arr">→</div>
+      <div class="step"><b>Code review</b>Lead reads the diff</div><div class="arr">→</div>
+      <div class="step hi"><b>Security + QA</b>In parallel; a security block goes back first</div><div class="arr">→</div>
+      <div class="step"><b>Stale-hash check</b>Script rejects work cut from an old version</div><div class="arr">→</div>
+      <div class="step"><b>Release window</b>Unit tests, deploy check; release checker if lanes merge or the DB changes</div><div class="arr">→</div>
+      <div class="step hi"><b>Live</b>Git tag + kept image; live site checked again</div>
+    </div>
+    <div class="grid g3" style="margin-top:44px">
+      <div class="card"><div class="n">Stop rule</div><p>A finding still open after two re-checks stops the lane and comes to me.</p></div>
+      <div class="card"><div class="n">Rollback</div><p>One command back to the last tagged image. A database restore needs my yes, because newer data is lost.</p></div>
+      <div class="card"><div class="n">Audit trail</div><p>Security gaps are never deleted from the list; a gap closes only with the commit that fixed it.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: team lead skill (review chain), rollback notes, security reviewer brief</span><span>6 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Decisions and trade-offs</div>
+  <h1>Every rule has a price</h1>
+  <div class="body">
+    <table>
+      <tr><th style="width:28%">Decision</th><th style="width:38%">Why</th><th>What it costs</th></tr>
+      <tr><td>One door + decision log</td><td>No double work, no conflicting answers</td><td>The lead is a single point; a request can be logged late</td></tr>
+      <tr><td>Four fixed lanes</td><td>Each lane already knows its modules</td><td>Work inside one lane queues</td></tr>
+      <tr><td>Contract first</td><td>One cross-module change had taken 3 rounds</td><td>10–20 extra minutes at the start</td></tr>
+      <tr><td>Two release windows</td><td>One combined check per window</td><td>A result can wait up to half a day</td></tr>
+      <tr><td>Stale-hash script</td><td>Catches old branches with almost no tokens</td><td>One more script to maintain</td></tr>
+      <tr><td>Unit, parse and smoke checks only</td><td>Less test time and fewer tokens</td><td>Small bugs can survive longer</td></tr>
+      <tr><td>Short reports, cheaper models for mechanical work</td><td>Fewer tokens</td><td>Cheaper models make more mistakes on work that needs thinking</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Source: work-system plan, pros and cons table (25 Nov 2026)</span><span>7 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Cost</div>
+  <h1>The whole AI team runs on a <span>flat $200 subscription</span></h1>
+  <div class="body">
+    <div class="stats g3 grid">
+      <div class="stat hi"><b style="color:#ff7a3d">$200</b><span>per month, flat subscription</span></div>
+      <div class="stat"><b>~$4,600</b><span>the same usage at API list prices, 14–27 Nov. Shown for comparison only; it was never billed.</span></div>
+      <div class="stat"><b>11.4 B</b><span>tokens in those 14 days, most of them cache reads, across 49,452 model replies</span></div>
+    </div>
+    <div class="note" style="margin-top:60px;max-width:1500px">Model mix by replies: 93% Opus 5.5, the rest Fable 5.2, Sonnet 5.5 and Haiku 5.5. Mechanical roles (scraping, data cleaning, QA re-checks) run on the cheaper model. Server, render and other service fees are not included.</div>
+  </div>
+  <div class="foot"><span>Source: owner's subscription; token usage from local Claude Code transcripts, priced with Anthropic list prices (recomputed 1 Dec 2026)</span><span>8 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Results you can check</div>
+  <h1>What the work left behind</h1>
+  <div class="body">
+    <div class="stats g4 grid">
+      <div class="stat hi"><b>374</b><span>commits on the main app, 14–27 Nov 2026</span></div>
+      <div class="stat"><b>59</b><span>commits on the knowledge hub, 19–27 Nov 2026</span></div>
+      <div class="stat"><b>55</b><span>requests on the board by 1 Dec; 35 live, 12 received, 2 in progress, 1 ready, 2 cancelled, 3 pulled back, switched off or partly live</span></div>
+      <div class="stat"><b>567</b><span>agent reports and 36 request files kept as an audit trail</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: git history of both repos; request board; report folders (counted 1 Dec 2026)</span><span>9 / 9</span></div>
+</section>
+
+<script src="../build/present.js"></script>
+</body></html>

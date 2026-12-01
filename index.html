@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decks</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0f14;color:#e9ecf2;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;padding:56px 24px}
+main{max-width:1100px;margin:0 auto}
+.kicker{color:#ff7a3d;font-size:15px;font-weight:600}
+h1{font-size:40px;font-weight:800;margin-top:10px;letter-spacing:-.02em}
+p.sub{color:#9aa3b2;margin-top:10px;font-size:17px;line-height:1.5}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-top:36px}
+.card{background:#151925;border:1px solid #2a3142;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;display:block;border-bottom:1px solid #2a3142}
+.card .t{padding:16px 18px 6px;font-size:19px;font-weight:700;line-height:1.3}
+.card .d{padding:0 18px;color:#b8c0cc;font-size:15px;line-height:1.45}
+.card .a{display:flex;gap:10px;padding:16px 18px 18px;margin-top:auto}
+.card .a a{color:#e9ecf2;text-decoration:none;border:1px solid #2a3142;border-radius:999px;padding:6px 14px;font-size:14px}
+.card .a a.go{border-color:#ff7a3d;color:#ff9d6b}
+</style></head>
+<body><main>
+  <div class="kicker">Decks / presentations</div>
+  <h1>Three decks, presentable in the browser</h1>
+  <p class="sub">Open a deck, then use the arrow keys or the buttons at the bottom. Press F for fullscreen. Each deck also has a PDF.</p>
+  <div class="list">
+    <div class="card"><img src="01-ai-agent-team/slides/slide-01.png" alt="Cover slide: Running a software team of 22 AI agents">
+      <div class="t">Running a software team of 22 AI agents</div><div class="d">Roles, rules, release flow, trade-offs and cost. 9 slides.</div>
+      <div class="a"><a class="go" href="01-ai-agent-team/index.html">Present</a><a href="01-ai-agent-team/01-ai-agent-team.pdf">PDF</a></div></div>
+    <div class="card"><img src="02-media-production-website/slides/slide-01.png" alt="Cover slide: From a written dialogue to a posted video">
+      <div class="t">Case study: media production website</div><div class="d">Business problem to result, with spend control before every paid render. 8 slides.</div>
+      <div class="a"><a class="go" href="02-media-production-website/index.html">Present</a><a href="02-media-production-website/02-media-production-website.pdf">PDF</a></div></div>
+    <div class="card"><img src="03-content-plan-automation/slides/slide-01.png" alt="Cover slide: A 30-post plan, drafted by an agent every weekday">
+      <div class="t">A 30-post content plan with daily drafts from an agent</div><div class="d">Plan, calendar, the daily agent pipeline and the human approval step. 7 slides.</div>
+      <div class="a"><a class="go" href="03-content-plan-automation/index.html">Present</a><a href="03-content-plan-automation/03-content-plan-automation.pdf">PDF</a></div></div>
+  </div>
+</main></body></html>
