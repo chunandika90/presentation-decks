@@ -25,7 +25,6 @@ index.html                 list of decks
 03-content-plan-automation/
 build/                     deck.css, present.js (browser controls), build.py (renders PNG + PDF)
 test-screenshots/          browser test screenshots, 1 Dec 2026
-links.md                   links and descriptions for the application form, test status
 ```
 
 To rebuild the PNGs and PDF of a deck: `python3 build/build.py 01-ai-agent-team` (needs Google Chrome). No other dependencies.
